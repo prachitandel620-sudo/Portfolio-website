@@ -116,7 +116,7 @@ function App() {
           <div className="profile-box">
 
             <img
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop"
+              src="c:\Users\User\Downloads\WhatsApp Image 2026-05-22 at 11.56.43 AM.jpeg?q=80&w=800&auto=format&fit=crop"
               alt="profile"
             />
 
