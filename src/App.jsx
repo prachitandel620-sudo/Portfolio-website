@@ -63,11 +63,11 @@ function App() {
           <h2>Hello 👋</h2>
 
           <h1>
-            I'm <span>Prachi</span>
+            I'm <span>Prachi Tnadel</span>
           </h1>
 
           <h3>
-            Information Technology Student & Intern
+            Information Technology Student 
           </h3>
 
           <p>
@@ -85,9 +85,13 @@ function App() {
               Hire Me <FaArrowRight />
             </button>
 
-            <button className="btn2">
-              Download CV
-            </button>
+            <a href="/Prachi Tandel Resume.pdf" download
+            target="_blank"
+            rel="noreferrer">
+              <button className="btn2">
+                View Resume
+              </button>
+            </a>
 
           </div>
 
@@ -116,7 +120,7 @@ function App() {
           <div className="profile-box">
 
             <img
-              src="c:\Users\User\Downloads\WhatsApp Image 2026-05-22 at 11.56.43 AM.jpeg?q=80&w=800&auto=format&fit=crop"
+              src="profile.jpeg"
               alt="profile"
             />
 
