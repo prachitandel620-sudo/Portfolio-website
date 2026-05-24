@@ -58,7 +58,7 @@ function App() {
       image:
         "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
       link:
-        "https://example.com",
+        "file:///C:/Users/User/OneDrive/Desktop/INTERACTIVE-QUIZ-APPLICATION/index.html",
     },
 
     {
@@ -155,11 +155,17 @@ function App() {
               <FaGithub />
             </a>
 
-            <a href="/">
+            <a   href="https://www.instagram.com/__prachi.02__/"
+              target="_blank"
+              rel="noreferrer"
+              >
               <FaInstagram />
             </a>
 
-            <a href="/">
+            <a href="https://www.linkedin.com/in/prachi-tandel-a8005739b/"
+            target="_blank"
+            rel="noreferrer"
+            >
               <FaLinkedin />
             </a>
 
@@ -189,8 +195,10 @@ function App() {
         <h1 className="title">About Me</h1>
 
         <p>
-          I am passionate about frontend development and currently
-          learning ReactJS through internship and projects.
+          I am an Information Technology student with a strong interest in web development and Data Analytics. I enjoy creating modern and responsive websites and have good knowledge of HTML and CSS. I am passionate about learning new technologies and improving my skills in frontend development. 
+          Apart from technology, I love sketching, which helps me express my creativity and attention to detail. My goal is to build a successful career in the field of Data Analytics while continuing to explore web development.
+           My life mantra is: 
+        "Never give up on your values."
         </p>
 
       </section>
