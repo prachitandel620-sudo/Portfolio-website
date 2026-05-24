@@ -207,7 +207,7 @@ function App() {
     { name: "CSS", level: "90%" },
     { name: "JavaScript", level: "85%" },
     { name: "React JS", level: "40%" },
-    { name: "Python", level: "75%" },
+    { name: "Python", level: "55%" },
   ].map((skill, index) => (
 
     <div className="skill-box" key={index}>
