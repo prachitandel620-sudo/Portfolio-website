@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   FaGithub,
   FaInstagram,
@@ -6,31 +6,68 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 
+import { TypeAnimation } from "react-type-animation";
+
 import "./App.css";
+import ProjectCard from "./ProjectCard";
 
 function App() {
+
+  // useState for Contact Form
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  // Handle Input Change
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // Handle Submit
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    alert("Message Sent Successfully!");
+
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  };
+
+  // Projects Data
   const projects = [
     {
       title: "Amazon Clone",
-      desc: "Modern Amazon Clone website built using HTML,CSS AND JAVASCRIPT with responsive UI design.",
+      desc: "Modern Amazon Clone website built using HTML, CSS and JavaScript with responsive UI.",
       image:
-        "https://images.unsplash.com/photo-1523475472560-d2df97ec485c?q=80&w=1000&auto=format&fit=crop",
-      link: 
+        "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a",
+      link:
         "https://amazon-clone-lovat-phi.vercel.app",
     },
 
     {
       title: "Quiz Application",
-      desc: "Interactive Quiz Application created using HTML,CSS AND JAVASCRIPT   with score system.",
+      desc: "Interactive Quiz Application with score system using HTML, CSS and JavaScript.",
       image:
-        "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+      link:
+        "https://example.com",
     },
 
     {
       title: "Portfolio Website",
-      desc: "Personal responsive portfolio website  using REACT JS showcasing skills and projects.",
+      desc: "Responsive portfolio website using React JS showcasing skills and projects.",
       image:
-        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+      link:
+        "https://portfolio-website-inky-two-28.vercel.app/",
     },
   ];
 
@@ -40,9 +77,7 @@ function App() {
       {/* Navbar */}
       <nav className="navbar">
 
-        <h1 className="logo">
-          Portfolio
-        </h1>
+        <h1 className="logo">Portfolio</h1>
 
         <ul className="nav-links">
           <li><a href="#home">Home</a></li>
@@ -63,19 +98,30 @@ function App() {
           <h2>Hello 👋</h2>
 
           <h1>
-            I'm <span>Prachi Tnadel</span>
+            I'm <span>Prachi Tandel</span>
           </h1>
 
-          <h3>
-            Information Technology Student 
-          </h3>
+          <TypeAnimation
+            sequence={[
+              "Frontend Developer",
+              2000,
+              "React JS Developer",
+              2000,
+              "UI Designer",
+              2000,
+              "IT Student",
+              2000,
+            ]}
+            wrapper="span"
+            speed={50}
+            repeat={Infinity}
+            className="typing"
+          />
 
           <p>
             I am a student currently doing internship in ReactJS.
             I love building modern and responsive websites and
-            creating attractive UI designs. I have created
-            projects like Amazon Clone, Quiz Application using HTML,CSS and javascript
-            AND i'm currently working on a Portfolio Website using ReactJS.
+            creating attractive UI designs.
           </p>
 
           {/* Buttons */}
@@ -85,9 +131,12 @@ function App() {
               Hire Me <FaArrowRight />
             </button>
 
-            <a href="/Prachi Tandel Resume.pdf" download
-            target="_blank"
-            rel="noreferrer">
+            <a
+              href="/Prachi Tandel Resume.pdf"
+              download
+              target="_blank"
+              rel="noreferrer"
+            >
               <button className="btn2">
                 View Resume
               </button>
@@ -98,7 +147,11 @@ function App() {
           {/* Social Icons */}
           <div className="social-icons">
 
-            <a href="/">
+            <a
+              href="https://github.com/prachitandel620-sudo"
+              target="_blank"
+              rel="noreferrer"
+            >
               <FaGithub />
             </a>
 
@@ -114,13 +167,13 @@ function App() {
 
         </div>
 
-        {/* Right Image */}
+        {/* Right */}
         <div className="hero-right">
 
           <div className="profile-box">
 
             <img
-              src="profile.jpeg"
+              src="/profile.jpeg"
               alt="profile"
             />
 
@@ -133,15 +186,11 @@ function App() {
       {/* About */}
       <section id="about" className="about">
 
-        <h1 className="title">
-          About Me
-        </h1>
+        <h1 className="title">About Me</h1>
 
         <p>
           I am passionate about frontend development and currently
           learning ReactJS through internship and projects.
-          I enjoy creating attractive UI designs and responsive
-          websites with smooth user experiences.
         </p>
 
       </section>
@@ -149,67 +198,57 @@ function App() {
       {/* Skills */}
       <section id="skills" className="skills">
 
-        <h1 className="title">
-          My Skills
-        </h1>
+        <h1 className="title">My Skills</h1>
 
         <div className="skills-container">
 
-          {[
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Python",
-            "Responsive Design",
-          ].map((skill) => (
+  {[
+    { name: "HTML", level: "95%" },
+    { name: "CSS", level: "90%" },
+    { name: "JavaScript", level: "85%" },
+    { name: "React JS", level: "40%" },
+    { name: "Python", level: "75%" },
+  ].map((skill, index) => (
 
-            <div className="skill-card" key={skill}>
-              {skill}
-            </div>
+    <div className="skill-box" key={index}>
 
-          ))}
+      <div className="skill-info">
+        <span>{skill.name}</span>
+        <span>{skill.level}</span>
+      </div>
 
-        </div>
+      <div className="skill-bar">
 
+        <div
+          className="skill-progress"
+          style={{ width: skill.level }}
+        ></div>
+
+      </div>
+
+    </div>
+
+  ))}
+
+</div>
       </section>
 
       {/* Projects */}
       <section id="projects" className="projects">
 
-        <h1 className="title">
-          Projects
-        </h1>
+        <h1 className="title">Projects</h1>
 
         <div className="project-container">
 
           {projects.map((project, index) => (
 
-            <div className="project-card" key={index}>
-
-              <img
-                src={project.image}
-                alt={project.title}
-              />
-
-              <div className="project-content">
-
-  <h2>{project.title}</h2>
-
-  <p>{project.desc}</p>
-
-  <a
-    href={project.link}
-    target="_blank"
-    rel="noreferrer"
-  >
-    <button>
-      View Project
-    </button>
-  </a>
-
-</div>
-
-            </div>
+            <ProjectCard
+              key={index}
+              title={project.title}
+              desc={project.desc}
+              image={project.image}
+              link={project.link}
+            />
 
           ))}
 
@@ -220,13 +259,45 @@ function App() {
       {/* Contact */}
       <section id="contact" className="contact">
 
-        <h1 className="title">
-          Contact Me
-        </h1>
+        <h1 className="title">Contact Me</h1>
 
-        <p>📧 prachitandel620@gmail.com</p>
+        <form
+          className="contact-form"
+          onSubmit={handleSubmit}
+        >
 
-        <p>📱 +91 8980090724</p>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter Your Name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter Your Email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <textarea
+            name="message"
+            rows="6"
+            placeholder="Enter Message"
+            value={formData.message}
+            onChange={handleChange}
+            required
+          ></textarea>
+
+          <button type="submit">
+            Send Message
+          </button>
+
+        </form>
 
       </section>
 
